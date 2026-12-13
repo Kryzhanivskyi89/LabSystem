@@ -1,0 +1,23 @@
+{
+  "installCommand": "npm ci --include=dev",
+  "buildCommand": "npm run build:web",
+  "outputDirectory": "apps/web/dist",
+  "framework": "vite",
+  "routes": [
+    {
+      "src": "/api",
+      "dest": "https://render-not-configured.invalid/api"
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "https://render-not-configured.invalid/api/$1"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/.*",
+      "dest": "/index.html"
+    }
+  ]
+}

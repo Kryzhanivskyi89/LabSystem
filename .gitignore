@@ -1,0 +1,24 @@
+# Залежності та збірки
+node_modules/
+dist/
+build/
+coverage/
+
+# Секрети та змінні середовища
+.env
+.env.*
+!.env.example
+
+# Логи та тимчасові файли
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Системні та редакторські файли
+.DS_Store
+.vscode/
+.idea/
+
+# Локальні експорти лабораторних запитів
+lab-requests-*.json

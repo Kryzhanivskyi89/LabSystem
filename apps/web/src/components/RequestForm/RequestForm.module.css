@@ -1,0 +1,159 @@
+.form {
+  max-width: 1200px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: auto;
+  display: grid;
+  gap: 16px;
+}
+.title,
+.panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: clamp(12px, 3vw, 28px);
+}
+.title {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.title div {
+  text-align: right;
+  color: #64748b;
+}
+.title h1 {
+  font-size: clamp(16px, 2.4vw, 25px);
+  white-space: pre-line;
+}
+.title p {
+  font-size: 14px;
+}
+.panel h2 {
+  font-size: 19px;
+  margin: 0 0 16px;
+}
+.fields {
+  display: grid;
+  gap: 13px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  font-weight: 600;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid #a9b8cc;
+  border-radius: 7px;
+  background: #fff;
+  color: #172a43;
+  padding: 9px;
+  font: inherit;
+  font-weight: 400;
+}
+.value {
+  min-height: 28px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+  border-bottom: 1px solid var(--border);
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 4px 14px 4px 0;
+}
+.form fieldset {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.check span {
+  flex: 1;
+}
+.check strong {
+  min-width: 34px;
+}
+.check input,
+.radio input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.sections,
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sections button,
+.actions button {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--nav);
+  padding: 10px 15px;
+  cursor: pointer;
+}
+.actions {
+  position: sticky;
+  bottom: 0;
+  background: #f4f7fbf5;
+  border-top: 1px solid var(--border);
+  padding: 12px;
+  justify-content: flex-end;
+}
+.actions .primary {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+}
+.error {
+  color: #a62229;
+}
+.actions p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.signatures {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.signatures p {
+  overflow-wrap: anywhere;
+}
+.signatures img {
+  object-fit: contain;
+}
+.field [aria-invalid='true'] {
+  border-color: #a62229;
+}
+@media (max-width: 600px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .actions {
+    position: static;
+  }
+}

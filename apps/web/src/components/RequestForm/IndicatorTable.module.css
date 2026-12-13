@@ -1,0 +1,68 @@
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.tools input[type='search'] {
+  width: min(100%, 420px);
+  padding: 9px;
+  border: 1px solid #a9b8cc;
+  border-radius: 7px;
+  color: inherit;
+}
+.note {
+  color: #546579;
+  font-size: 13px;
+}
+.scroll input,
+.tools input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  accent-color: var(--accent);
+}
+.scroll small {
+  display: block;
+  margin-top: 4px;
+}
+.group {
+  margin: 12px 0;
+}
+.group summary {
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px;
+  background: #eef3fa;
+}
+.scroll {
+  overflow-x: auto;
+}
+.scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 850px;
+  font-size: 13px;
+}
+.scroll th,
+.scroll td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.scroll th {
+  background: #e4ebf5;
+}
+.scroll th:nth-child(1),
+.scroll th:nth-child(3),
+.scroll th:nth-child(5),
+.scroll th:nth-child(6) {
+  width: 8%;
+  text-align: center;
+}
+.scroll td:nth-child(1),
+.scroll td:nth-child(3),
+.scroll td:nth-child(5) {
+  text-align: center;
+}

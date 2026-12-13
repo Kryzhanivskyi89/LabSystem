@@ -1,0 +1,6 @@
+.notice {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}

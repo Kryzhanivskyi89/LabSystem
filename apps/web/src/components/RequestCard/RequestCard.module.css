@@ -1,0 +1,77 @@
+.card {
+  position: relative;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  box-shadow: 0 1px 2px #172a4308;
+}
+.card:hover,
+.card:focus-within {
+  border-color: #97b1da;
+}
+.dragging {
+  box-shadow: 0 6px 20px #172a4330;
+}
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: inherit;
+  border-radius: inherit;
+  text-decoration: none;
+}
+.act {
+  padding-right: 28px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: #50627c;
+  overflow-wrap: anywhere;
+}
+.link strong {
+  font-size: 14px;
+  color: var(--accent);
+  padding-right: 20px;
+}
+.link:hover strong {
+  text-decoration: underline;
+}
+.link strong,
+.samples,
+.code {
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.code {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: pre-wrap;
+}
+.handle {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 34px;
+  cursor: grab;
+  color: #627490;
+  border-radius: 5px;
+}
+.handle:hover {
+  background: #eff4fb;
+}
+.saving {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  padding: 2px 4px;
+  background: white;
+  color: var(--accent);
+}

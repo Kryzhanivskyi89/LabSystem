@@ -1,0 +1,20 @@
+// Оригінальний PNG бланка. QR передається лише у відповіді захищеного API.
+export const qr = [
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAHCAQAAAABUY/ToAAADw0lEQVR4nO2cW4',
+  'rrOBCGvxoZ+tGGXkAvRdnBWVIzSzo7sJaSBTTIjwGbfx4k+RL6MExPh05C1UOILx+yoCjVTTLxNUl/fREEJ5',
+  '100kknnXTSyfsjrUqHncr9xey0/tgAdpraW6dvGdPJJyOjJCkDTFVL9PcQdg63RoIkSUfy62M6+WTkpjlvc7',
+  'lj7+euas5YLBKYWfd9Yzr5HGR3dW30QQZBlgZMTEN5TUzfNaaTz01KeTGNU4fGfob0pj9kkO7ha528B7LZoV',
+  '7ABKRfHxhginnBYgYxvZYFbq9OjzVPJ29OJrMafr2fX0TMQXaaXgRTjdWsRGhm9vNf6+RdkcUO7e1LfzHBjF',
+  'LzrqG/WDVV3zGmk89FUsL1mEEjoLGXoJ8BgqCvQb+Ug4qPFCVpfKx5Onk7suhQDeGL+khEbSZornoVNVc1k+',
+  'uQk3vRTnKQpJmmL6HlHXupKVIT1yEnmzT1oQTzGgnV5igDMYdipaoitWS165CTq1SNaG7PzgSt91qyupU+3B',
+  '9yci8lLjPoZujndtl/GPRLp/RLWNRiwGLQf7SM0mPN08nbkS0u00wJzkpV9RCNwepxr6+4HXJylZ0/VIvy6z',
+  'LWgrPqbGfqSuc65ORB9iFZBqloSTVLW0i25QDcH3LyMzINi5m9SSR7aWWOXiKerTSiwdRB1MVrHU4eZXWiMx',
+  'Z/G0SB0oDB9DorDWG28gqY11yd/ESaT7150kEtK0RzgMpKV2sd7g85eZQWiLVCxghUlaLlHUtw1kpl7g85eZ',
+  'RNh4oDVCqtu3zi+uDKu36seTp5czJmIJ7NWgao2RymjvZTn/781zp5h6TGNRCrbR+gcepoVbLaFOI9+U5+Iq',
+  '1etro964PjvZoayp6ndvJatjx1dZhza0Q7/isS23uuQ042qUtTOkFLCIHRLx30c2fx3M1AmIGlIw1r4+xjzd',
+  'PJW5P2XqL3iwFBxHNtxycNi217FDX2M3b64a918r7I/VpW1Kc1M273Ss4IwP0hJ/9M7gr1i5GsgzQEEfNi9r',
+  '6lsgmy049/rZP3RK49aACEmfQ2dxa1dBbzK2VHULIwUzcqLl5zdfJKtnrZ1m/Wnu1b9Lcyh8dlTn5Krud+SB',
+  'drFY6LkYagkoFMZkYa3A45+S9kaR1KA0jnDnvPi1F3vAYRz56ndvJKrs+OIQ0BMb3I4iioZ8cs3fq07V58rH',
+  'k6eTvy+twPwdZvtnSCMBt9EOm0LmP/c0wnn4tcO/GBdYN97UHra5Ko7pDOtV7mPrWTBzm0t/4X8TPOnXTSSS',
+  'eddNLJJyH/AXPEGdb1/L/KAAAAAElFTkSuQmCC',
+].join('');

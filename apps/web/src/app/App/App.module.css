@@ -1,0 +1,20 @@
+.notice {
+  max-width: 550px;
+  margin: 12vh auto;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  color: #172a43;
+}
+.notice h1 {
+  font-size: 1.4rem;
+}
+.notice button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}

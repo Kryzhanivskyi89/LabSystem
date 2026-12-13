@@ -1,0 +1,32 @@
+{
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "name": "lab-requests",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build:contracts && concurrently -k -n contracts,api,web \"npm run dev -w @lab/contracts\" \"npm run dev -w @lab/api\" \"npm run dev -w @lab/web\"",
+    "build:contracts": "npm run build -w @lab/contracts",
+    "build:web": "npm run build:contracts && npm run build -w @lab/web",
+    "build:api": "npm run build:contracts && npm run build -w @lab/api",
+    "start:api": "npm run start -w @lab/api",
+    "typecheck": "npm run build:contracts && npm run typecheck --workspaces --if-present",
+    "test": "npm run build:contracts && npm run test --workspaces --if-present",
+    "configure:vercel": "node scripts/configure-vercel.mjs",
+    "users:init": "npm run build:api && node apps/api/dist/cli/users-init.js",
+    "users:reset-password": "npm run build:api && node apps/api/dist/cli/users-reset-password.js",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,css,html}\" \"packages/**/*.{ts,mjs}\" \"scripts/**/*.mjs\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx,css,html}\" \"packages/**/*.{ts,mjs}\" \"scripts/**/*.mjs\""
+  },
+  "devDependencies": {
+    "concurrently": "9.1.2",
+    "prettier": "3.6.2",
+    "typescript": "5.8.3"
+  }
+}

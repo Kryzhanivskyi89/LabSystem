@@ -1,0 +1,19 @@
+# Render Web Service. Задайте секрети у налаштуваннях середовища.
+services:
+  - type: web
+    name: lab-requests-api
+    runtime: node
+    buildCommand: npm ci --include=dev && npm run build:api
+    startCommand: npm run start:api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: APP_ORIGIN
+        sync: false
+      - key: SESSION_SECRET
+        sync: false

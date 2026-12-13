@@ -1,0 +1,29 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 auto 16px;
+  max-width: 1200px;
+}
+.toolbar a,
+.toolbar button,
+.toolbar select {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 7px;
+  color: var(--nav);
+  text-decoration: none;
+}
+.toolbar .id {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  color: #546579;
+}
+
+.error {
+  max-width: 1200px;
+  margin: 0 auto 16px;
+  color: #a62229;
+}

@@ -1,0 +1,140 @@
+.page {
+  max-width: 1500px;
+  margin: auto;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.heading h1 {
+  margin: 0;
+}
+.heading p {
+  margin: 4px 0 0;
+  color: #60728b;
+}
+.primary {
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 16px;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.filters {
+  display: grid;
+  grid-template-columns:
+    minmax(160px, 2fr) minmax(120px, 1fr) minmax(75px, 0.6fr) minmax(160px, 1.5fr)
+    auto auto;
+  gap: 10px;
+  align-items: end;
+  background: white;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.filters label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  min-width: 0;
+}
+.filters input,
+.filters select,
+.filters button {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #a9b8cc;
+  border-radius: 7px;
+  background: white;
+  min-width: 0;
+}
+.scroll {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+.scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+  font-size: 14px;
+}
+.scroll th,
+.scroll td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  max-width: 300px;
+  overflow-wrap: anywhere;
+}
+.scroll th {
+  background: #eaf0f8;
+}
+.scroll a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.scroll small {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+}
+.todo,
+.inProgress,
+.done {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 4px 7px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.todo {
+  background: #edf0f4;
+}
+.inProgress {
+  background: #e2ecff;
+}
+.done {
+  background: #e1f4e9;
+}
+.count {
+  font-size: 13px;
+  color: #64748b;
+}
+@media (max-width: 1100px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
+.notice {
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.scroll tbody tr {
+  cursor: pointer;
+}
+.scroll tbody tr:hover {
+  background: #f4f7fb;
+}
+.code {
+  white-space: pre-wrap;
+}
+.filters button {
+  cursor: pointer;
+}
+.scroll tbody tr:focus-within {
+  background: #edf3ff;
+}
