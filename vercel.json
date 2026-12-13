@@ -6,11 +6,11 @@
   "routes": [
     {
       "src": "/api",
-      "dest": "https://render-not-configured.invalid/api"
+      "dest": "https://labtestbackend-qw0p.onrender.com/api"
     },
     {
       "src": "/api/(.*)",
-      "dest": "https://render-not-configured.invalid/api/$1"
+      "dest": "https://labtestbackend-qw0p.onrender.com/api/$1"
     },
     {
       "handle": "filesystem"
