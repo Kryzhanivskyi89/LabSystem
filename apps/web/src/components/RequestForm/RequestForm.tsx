@@ -10,6 +10,17 @@ import { WarningAnswers } from './WarningAnswers';
 import styles from './RequestForm.module.css';
 import { toDraft, toData } from './formValues';
 import type { Draft } from './formValues';
+
+const purposes = [
+  'Біологічних, фізико-хімічних та екологічних випробувань',
+  'Біологічних та фізико-хімічних випробувань',
+  'Біологічних та екологічних випробувань',
+  'Біологічних випробувань',
+  'Екологічних випробувань',
+  'Фізико-хімічних випробувань',
+  'Мікробіологічних випробувань',
+];
+
 export function RequestForm({
   catalog,
   initial,
@@ -279,7 +290,7 @@ export function RequestForm({
             </label>
           </div>
           <div className={styles.pair}>
-            {input('acceptanceAct.number', 'Акт приймання зразків (проб)', { numeric: true })}
+            {input('acceptanceAct.number', 'Акт приймання зразків (проб)')}
             {input('acceptanceAct.date', 'Дата прийому зразків', { required: true, type: 'date' })}
           </div>
           <fieldset disabled={readOnly || isSubmitting}>
@@ -310,7 +321,35 @@ export function RequestForm({
               </label>
             ))}
           </fieldset>
-          {input('purpose', 'Зразки надані для визначення', { required: true })}
+          <label className={styles.field}>
+            Зразки надані для *
+            {readOnly ? (
+              <span className={styles.value}>{watch('purpose')}</span>
+            ) : (
+              <select
+                {...register('purpose')}
+                disabled={isSubmitting}
+                aria-required="true"
+                aria-invalid={!!errors.purpose}
+                aria-describedby={errors.purpose ? 'purpose-error' : undefined}
+              >
+                <option value="">Оберіть вид випробувань</option>
+                {initial.purpose && !purposes.includes(initial.purpose) && (
+                  <option value={initial.purpose}>{initial.purpose}</option>
+                )}
+                {purposes.map((purpose) => (
+                  <option key={purpose} value={purpose}>
+                    {purpose}
+                  </option>
+                ))}
+              </select>
+            )}
+            {errors.purpose && (
+              <small id="purpose-error" className={styles.error}>
+                {errors.purpose}
+              </small>
+            )}
+          </label>
           {input('objectsText', 'Культури / об’єкти', { required: true })}
           {input('sampleCode', 'Код зразків', { required: true })}
         </div>

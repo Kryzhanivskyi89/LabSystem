@@ -60,6 +60,11 @@ const mark = z
     outOfScope: z.boolean().nullable(),
   })
   .strict();
+// Старі записи містять числа. Нові номери можуть містити косу риску та початкові нулі.
+const actNumberSchema = z
+  .union([text(), z.number().finite()])
+  .transform((v) => String(v).trim())
+  .nullable();
 export const formSchema = z
   .object({
     customer: z.strictObject({
@@ -73,7 +78,7 @@ export const formSchema = z
     }),
     sampleList: text(),
     quantity: z.object({ value: z.number().finite(), unit: z.enum(units) }).strict(),
-    acceptanceAct: z.object({ number: z.number().finite().nullable(), date: dateSchema }).strict(),
+    acceptanceAct: z.object({ number: actNumberSchema, date: dateSchema }).strict(),
     packaging: z.object({ sealed: z.boolean(), type: z.enum(packagingTypes) }).strict(),
     purpose: text(),
     objectsText: text(),
@@ -136,7 +141,7 @@ export const summarySchema = z
   .object({
     id: idSchema,
     requestDate: dateSchema,
-    acceptanceActNumber: z.number().nullable(),
+    acceptanceActNumber: actNumberSchema,
     acceptanceActDate: dateSchema,
     customerName: z.string(),
     sampleSummary: z.string(),

@@ -5,6 +5,13 @@
   "framework": "vite",
   "routes": [
     {
+      "src": "/(.*)",
+      "headers": {
+        "Content-Security-Policy": "upgrade-insecure-requests"
+      },
+      "continue": true
+    },
+    {
       "src": "/api",
       "dest": "https://labtestbackend-qw0p.onrender.com/api"
     },

@@ -49,7 +49,7 @@ const form = new Schema<RequestForm>(
       value: { type: Number, required: true },
       unit: { type: String, enum: [...units], required: true },
     },
-    acceptanceAct: { number: { type: Number, default: null }, date: text },
+    acceptanceAct: { number: { type: String, default: null }, date: text },
     packaging: {
       sealed: boolean,
       type: { type: String, enum: [...packagingTypes], required: true },

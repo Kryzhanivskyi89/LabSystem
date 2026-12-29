@@ -36,7 +36,7 @@ export function toDraft(f: Data): Draft {
     ...f,
     quantity: { value: decimal(f.quantity.value), unit: f.quantity.unit },
     acceptanceAct: {
-      number: f.acceptanceAct.number === null ? '' : decimal(f.acceptanceAct.number),
+      number: String(f.acceptanceAct.number ?? ''),
       date: f.acceptanceAct.date,
     },
     customer: {
@@ -61,7 +61,7 @@ export function toData(f: Draft) {
     ...f,
     quantity: { value: num(f.quantity.value), unit: f.quantity.unit },
     acceptanceAct: {
-      number: f.acceptanceAct.number.trim() ? num(f.acceptanceAct.number) : null,
+      number: f.acceptanceAct.number.trim() || null,
       date: f.acceptanceAct.date,
     },
     customer: {

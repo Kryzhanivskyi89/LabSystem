@@ -11,6 +11,7 @@ import { RequestCard } from '../../components/RequestCard/RequestCard';
 import styles from './Dashboard.module.css';
 
 export function Dashboard({ profile }: { profile: Profile }) {
+
   const { currentData, isError, error, isFetching, refetch } = useRequestsQuery(
     undefined,
     listOptions,
@@ -22,8 +23,10 @@ export function Dashboard({ profile }: { profile: Profile }) {
   const [message, setMessage] = useState('');
   const [dragRows, setDragRows] = useState<RequestSummary[] | null>(null);
   const dragged = useRef<RequestSummary | undefined>(undefined);
+
   const can = profile.permissions.includes('requests.changeStatus');
   const effective = (currentData ?? []).map((r) => withConfirmedStatus(r, confirmed[r.id]));
+
   const move = async (r: RequestSummary, status: Status) => {
     if (!can || locks.current.size > 0 || r.status === status) return;
     locks.current.add(r.id);
@@ -63,6 +66,7 @@ export function Dashboard({ profile }: { profile: Profile }) {
   };
   const rows = dragRows ?? effective;
   const saving = Object.keys(pending).length > 0;
+  
   return (
     <section>
       <header className={styles.heading}>

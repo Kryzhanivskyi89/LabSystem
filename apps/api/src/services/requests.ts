@@ -96,6 +96,10 @@ export function readStoredForm(form: StoredForm): RequestForm {
   const { customer, warnings, indicators } = form;
   return {
     ...form,
+    acceptanceAct: {
+      ...form.acceptanceAct,
+      number: form.acceptanceAct.number?.toString() ?? null,
+    },
     customer: {
       ...customer,
       phoneFax: customer.phoneFax ?? null,
@@ -168,7 +172,7 @@ export function summary(r: SummaryRow): RequestSummary {
   return {
     id: String(r._id),
     requestDate: r.form.requestDate,
-    acceptanceActNumber: r.form.acceptanceAct.number,
+    acceptanceActNumber: r.form.acceptanceAct.number?.toString() ?? null,
     acceptanceActDate: r.form.acceptanceAct.date,
     customerName: r.form.customer.name,
     sampleSummary: `${r.form.sampleList} · ${r.form.quantity.value} ${r.form.quantity.unit}`.slice(

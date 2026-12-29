@@ -7,7 +7,7 @@ const fixture = (): RequestForm => ({
   sampleList: 'Зразок А, Б',
   sampleCode: '0001-Т(А); 0002-Т(Б)',
   quantity: { value: 0, unit: 'г' },
-  acceptanceAct: { number: 0, date: '2027-01-11' },
+  acceptanceAct: { number: '0', date: '2027-01-11' },
   packaging: { sealed: false, type: 'plastic' },
   purpose: 'Вигадана мета',
   objectsText: 'Об’єкт А',
@@ -59,14 +59,26 @@ test('Порожнє число і частково правильний тек�
     d.quantity.value = v;
     assert.ok(Number.isNaN(toData(d).quantity.value), v);
   }
-  d.acceptanceAct.number = '12abc';
-  assert.ok(Number.isNaN(toData(d).acceptanceAct.number));
+});
+test('Номер акта зберігає косу риску, літери та початкові нулі', () => {
+  const d = toDraft(fixture());
+  for (const number of ['8/9', '08/09', '12abc', '0001']) {
+    d.acceptanceAct.number = ' ' + number + ' ';
+    const saved = toData(d);
+    assert.equal(saved.acceptanceAct.number, number);
+    assert.equal(
+      toDraft({ ...fixture(), acceptanceAct: saved.acceptanceAct }).acceptanceAct.number,
+      number,
+    );
+  }
+  d.acceptanceAct.number = '  ';
+  assert.equal(toData(d).acceptanceAct.number, null);
 });
 test('Малі та великі числа з БД проходять повторне редагування', () => {
   const f = fixture();
   for (const n of [1e-7, -1e-7, 1e21, Number.MIN_VALUE, Number.MAX_VALUE]) {
     f.quantity.value = n;
-    f.acceptanceAct.number = n;
+    f.acceptanceAct.number = String(n);
     assert.deepEqual(toData(toDraft(f)), f);
   }
 });

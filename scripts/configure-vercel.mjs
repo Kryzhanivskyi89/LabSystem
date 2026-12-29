@@ -26,6 +26,11 @@ const config = {
   outputDirectory: 'apps/web/dist',
   framework: 'vite',
   routes: [
+    {
+      src: '/(.*)',
+      headers: { 'Content-Security-Policy': 'upgrade-insecure-requests' },
+      continue: true,
+    },
     { src: '/api', dest: `${target.origin}/api` },
     { src: '/api/(.*)', dest: `${target.origin}/api/$1` },
     { handle: 'filesystem' },

@@ -108,6 +108,7 @@ test('Заголовок відображає тільки номер акта, 
       ['', '—'],
       ['0', '0'],
       ['27', '27'],
+      ['08/09', '08/09'],
     ] as const) {
       assert.equal(
         requestTitle(template.title, value).split('\n')[0],
@@ -118,6 +119,19 @@ test('Заголовок відображає тільки номер акта, 
   }
   assert.equal(getCatalog('f711-unknown', 'f711-c1'), null);
   assert.equal(getCatalog('f711-v2', 'unknown'), null);
+});
+
+test('Номери зі старих форм та нові текстові номери зберігаються без втрат', () => {
+  const f = makeForm();
+  const parse = (number: unknown) =>
+    formSchema.parse({ ...f, acceptanceAct: { ...f.acceptanceAct, number } });
+  for (const value of [0, 27, '08/09', '8/9', '0007']) {
+    const form = parse(value);
+    assert.equal(form.acceptanceAct.number, String(value));
+    assert.equal(new LabRequest({ form }).form.acceptanceAct.number, String(value));
+  }
+  assert.equal(parse(null).acceptanceAct.number, null);
+  for (const value of ['   ', '<div>', false, {}]) assert.throws(() => parse(value));
 });
 
 test('Контакти, відповіді й третя позначка мають окремі перевірки типів', () => {
@@ -285,7 +299,7 @@ test(
       const edit = {
         ...structuredClone(f),
         customer: { ...f.customer, phoneFax: '+380 44 000 00 00', email: 'lab@example.org' },
-        acceptanceAct: { ...f.acceptanceAct, number: 27 },
+        acceptanceAct: { ...f.acceptanceAct, number: '08/09' },
         warnings: { ...f.warnings, w1: false, w3: false, w4: false },
         sampleCode: '0001-Т(А)',
         packaging: { ...f.packaging, sealed: false },
@@ -331,7 +345,9 @@ test(
       assert.equal(summaries[0]?.id, d.id);
       assert.equal(summaries[0]?.form, undefined);
       const card = summarySchema.parse(summaries[0]);
-      assert.equal(card.acceptanceActNumber, 27);
+      assert.equal(card.acceptanceActNumber, '08/09');
+      const byAct = await viewer('/requests/search', 'POST', { q: '08/09' });
+      assert.deepEqual(await byAct.json(), summaries);
       assert.equal(card.acceptanceActDate, '2027-01-11');
       assert.equal(card.requestDate, '2027-01-12');
       assert.ok(!JSON.stringify(summaries).includes(edit.customer.email));
@@ -415,26 +431,35 @@ test(
       // Запис попереднього випуску без нових полів. Вставка напряму обходить defaults Mongoose.
       const original = await LabRequest.findById(d.id).lean().orFail();
       const { _id, ...metadata } = original;
+      const legacyForm = withoutNewFields(f);
+      const restored = { ...f, acceptanceAct: { ...f.acceptanceAct, number: '27' } };
       const legacy = {
         ...metadata,
         formVersion: 'f711-v2',
-        form: withoutNewFields(f),
+        form: { ...legacyForm, acceptanceAct: { ...f.acceptanceAct, number: 27 } },
         idempotencyKey: randomBytes(20).toString('hex'),
       };
       const collection = mongoose.connection.db!.collection(LabRequest.collection.name);
       const { insertedId } = await collection.insertOne(legacy);
       const path = `/requests/${insertedId}`;
-      const oldDetails = (await (await viewer(path)).json()) as { form: typeof f; version: number };
-      assert.deepEqual(oldDetails.form, f);
+      const oldDetails = (await (await viewer(path)).json()) as {
+        form: typeof restored;
+        version: number;
+      };
+      assert.deepEqual(oldDetails.form, restored);
+      const legacyCards = (await (await viewer('/requests')).json()) as unknown[];
+      const cards = legacyCards.map((item) => summarySchema.parse(item));
+      assert.equal(cards.find((item) => item.id === String(insertedId))?.acceptanceActNumber, '27');
       const mixed = exportBundleSchema.parse(
         await (await admin(exportPath, 'POST', { mode: 'all' })).json(),
       );
       assert.equal(mixed.count, 2);
       assert.equal(mixed.catalogs.length, 2);
-      assert.deepEqual(mixed.requests.find((r) => r.id === String(insertedId))?.form, f);
+      assert.deepEqual(mixed.requests.find((r) => r.id === String(insertedId))?.form, restored);
       assert.equal(
         await collection.countDocuments({
           _id: insertedId,
+          'form.acceptanceAct.number': 27,
           'form.warnings.w1': { $exists: false },
         }),
         1,

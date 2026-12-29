@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { Navigate, Route, Routes } from 'react-router-dom';
+
 import { api, errorStatus, useMeQuery } from '../../services/api';
 import type { AppDispatch } from '../store';
 import { Layout } from '../../components/Layout/Layout';
@@ -13,7 +14,9 @@ import { RequestDetails } from '../../pages/RequestDetails/RequestDetails';
 import { DataExport } from '../../pages/DataExport/DataExport';
 import { AdminUsers } from '../../pages/AdminUsers/AdminUsers';
 import styles from './App.module.css';
+
 export function App() {
+
   const { data, isLoading, isError, error, refetch } = useMeQuery(undefined, {
     refetchOnFocus: true,
     pollingInterval: 30000,
@@ -23,12 +26,14 @@ export function App() {
   const previous = useRef<string | null>(null);
   const ended = isError && errorStatus(error) === 401;
   const profile = ended ? null : (data ?? null);
+
   useEffect(() => {
     if (ended && previous.current) {
       previous.current = null;
       dispatch(api.util.resetApiState());
     } else if (profile) previous.current = profile.id;
   }, [ended, profile, dispatch]);
+
   if (isLoading || (!data && !isError))
     return (
       <main className={styles.notice} role="status">
@@ -43,6 +48,7 @@ export function App() {
         <button onClick={() => void refetch()}>Повторити</button>
       </main>
     );
+  
   return (
     <Routes>
       <Route
@@ -55,6 +61,7 @@ export function App() {
           )
         }
       />
+
       <Route element={<ProtectedRoute profile={profile} />}>
         {profile && (
           <Route element={<Layout key={profile.id} profile={profile} />}>
@@ -78,6 +85,7 @@ export function App() {
         )}
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
+
     </Routes>
   );
 }
